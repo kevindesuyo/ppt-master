@@ -69,7 +69,7 @@ Slots `none` means the source package declared no PowerPoint placeholder; editab
 
 ### Source Preservation Map
 
-Source package SHA-256: `b181f4326871b3f639a1920d7273d74ec56507a50e480d426c7510cf49809883`
+Source package SHA-256: `55d984dde176ce672183b6999bd6e0a131588d32b7bcd658b81db7e5c9248bac`
 
 | Source slide | Template | Master | Layout |
 | --- | --- | --- | --- |
