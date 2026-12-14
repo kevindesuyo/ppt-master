@@ -58,6 +58,8 @@ never compete with it.
 
 ---
 
+**Fork default**: Ordinary new decks without design, template or conflicting canvas instructions supply both exact roots `${SKILL_DIR}/templates/decks/altavista-b10` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument). Preselect both at Stage 1 or apply directly in Quick. Honor overrides.
+
 ## Authored Expression Range
 
 **Reference — not a constraint**: what a generated page can carry. Text — inline

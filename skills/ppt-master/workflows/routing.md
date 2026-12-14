@@ -104,12 +104,11 @@ A main-generated project with notes and an exported deck narrates through the sh
 
 | User input | Behavior |
 |---|---|
-| Default Generate | Step 3 prepares candidates only; Stage 1 confirms one communication contract plus free design or template use in one interaction |
-| Explicit current workspace root exposing at least one `templates/` Design Spec | Preserve it as a Stage-1 candidate and initialize template mode; preselect it only when it is the sole supplied root; an exact registered-root match may display as `library` |
-| No exact root and no explicit template intent | Initialize Stage 1 to free design; the user may switch to template mode and pick an indexed workspace |
-| Explicit template intent or any exact root | Initialize Stage 1 to template mode; exactly one root may be preselected, others remain unselected candidates |
-| Bare template/brand name or style label without an explicit template-use request | Never resolve to a local path or preselect; treat as a style brief. An explicit request to use templates initializes template mode but leaves the candidate to the user |
-| "What templates exist?" in chat | List indexed workspace paths; Stage 1 still requires an explicit free-design/template choice |
+| Default Generate | Step 3 prepares candidates. Stage 1 confirms communication and design together. |
+| Ordinary new deck | Apply SKILL.md defaults first unless overridden. |
+| Explicit intent or supplied roots | Start template mode. Preselect only a sole root or the B10 + MBB pair. Preserve other roots as candidates. |
+| Otherwise | Start switchable free design. Treat bare names as briefs only. |
+| Template inquiry | List indexed paths. Stage 1 still requires a choice. |
 
 Discovery reads only the four official `templates/{brands,styles,layouts,decks}/*_index.json` files and any existing `templates/local/{brands,styles,layouts,decks}/*_index.json` files. Never scan template directories to construct or supplement the catalog.
 

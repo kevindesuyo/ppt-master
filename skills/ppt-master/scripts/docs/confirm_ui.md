@@ -95,7 +95,7 @@ separate artifact from the Strategist contract. Its files live under
 - `schema_version` is exactly `1`; `phase` is exactly `template`.
 - `lang` is optional, but when present it is a non-empty UI-language string.
 - `default_mode` is required and is exactly `free_design` or `templates`.
-  Ordinary requests use `free_design`; explicit template intent or any supplied
+  Ordinary new decks without design preferences supply both SKILL.md roots and use `templates`; explicit template intent or any supplied
   exact root uses `templates`. It initializes the UI but never locks the user.
 - `explicit_workspace_roots` is required even when empty. Every item is a
   unique absolute path resolving to an existing directory with a library
@@ -148,13 +148,13 @@ to the sidecar rather than copying keys into `result.json`.
 
 When the input supplies exactly one root, `preselected_keys` contains its
 resolved candidate key as a convenience default, including when exact equality
-reclassifies it as library. When several roots are supplied, all remain
+reclassifies it as library. Except for the preselected AltaVista B10 + mbb-consulting pair, when several roots are supplied, all remain
 candidates but none is preselected; supplying paths does not select all of them.
 
 **Page selection model**: Stage 1 first asks the user to choose `Free design` or
 `Use templates`, initialized from `default_mode` but always switchable. Exactly
 one supplied root may initialize its candidate as an editable convenience
-default; multiple roots remain unselected. Only `Use templates` expands the
+default; other combinations remain unselected. Only `Use templates` expands the
 candidate controls: Brand, Style, Layout, and Deck each have one registered
 single-select dropdown, and Specified has one checkbox per exact root with its
 path and kinds visible. Every dropdown includes `None`; template mode cannot submit until at

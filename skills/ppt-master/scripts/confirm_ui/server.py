@@ -509,10 +509,13 @@ def _build_template_options(
             candidates[key] = candidate
             suggested_keys.append(key)
 
-    # One supplied exact root is an unambiguous convenience default, including
-    # a multi-kind root whose kinds compose rather than compete. Several roots
-    # remain unselected candidates until the user chooses a combination.
-    preselected_keys = suggested_keys if len(explicit_roots) == 1 else []
+    # The fork preset combines two complementary slots. Other pairs require a choice.
+    preset = len(suggested_keys) == 2 and 'library:style:mbb-consulting' in suggested_keys and any(
+        key in ('library:deck:altavista-b10', 'library:local:deck:altavista-b10')
+        for key in suggested_keys
+    )
+    preselected_keys = suggested_keys if len(explicit_roots) == 1 or preset else []
+
 
     response = {
         'schema_version': TEMPLATE_SCHEMA_VERSION,
