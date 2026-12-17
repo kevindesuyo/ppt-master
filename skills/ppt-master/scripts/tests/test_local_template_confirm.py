@@ -86,18 +86,20 @@ class LocalTemplateConfirmationTests(unittest.TestCase):
         return response.get_json()['template_options']
 
     def test_fork_preset_only_preselects_matching_deck_and_style(self) -> None:
-        deck = self._add('deck', 'altavista-b10', 'builtin')
+        deck = self._add('deck', 'altavista', 'builtin')
         style = self._add('style', 'mbb-consulting', 'builtin')
         other = self._add('style', 'other', 'builtin')
         for selected, expected in [
-            (style, ['library:deck:altavista-b10', 'library:style:mbb-consulting']),
+            (style, ['library:deck:altavista', 'library:style:mbb-consulting']),
             (other, []),
         ]:
             self.recommendation['template_options']['explicit_workspace_roots'] = [
                 str(deck), str(selected),
             ]
             self._write_stage1()
-            self.assertEqual(self._options()['preselected_keys'], expected)
+            options = self._options()
+            self.assertEqual(options['library']['deck'][0]['label'], 'AltaVista')
+            self.assertEqual(options['preselected_keys'], expected)
 
     def test_discover_both_layers_and_preselect_exact_local_root_without_writes(self) -> None:
         for kind in register_template.KIND_CONFIG:

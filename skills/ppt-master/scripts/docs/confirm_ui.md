@@ -148,7 +148,7 @@ to the sidecar rather than copying keys into `result.json`.
 
 When the input supplies exactly one root, `preselected_keys` contains its
 resolved candidate key as a convenience default, including when exact equality
-reclassifies it as library. The AltaVista B10 + mbb-consulting pair is
+reclassifies it as library. The AltaVista + mbb-consulting pair is
 preselected together. All other combinations remain unselected.
 
 **Page selection model**: Stage 1 first asks the user to choose `Free design` or

@@ -43,7 +43,7 @@ PPT Master is a routed presentation workflow. This entry owns global execution d
 
 **Hard rule — selected authority only**: never load a second top-level route or both Default and Quick runtimes. Image to PPTX and Beautify are mutually exclusive.
 
-**Fork default**: Ordinary new decks without design, template or conflicting canvas instructions supply both exact roots `${SKILL_DIR}/templates/decks/altavista-b10` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument). Preselect both at Stage 1 or apply directly in Quick. Honor overrides.
+**Fork default**: Ordinary new decks without design, template or conflicting canvas instructions supply both exact roots `${SKILL_DIR}/templates/decks/altavista` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument). Preselect both at Stage 1 or apply directly in Quick. Honor overrides.
 
 ## Authored Expression Range
 

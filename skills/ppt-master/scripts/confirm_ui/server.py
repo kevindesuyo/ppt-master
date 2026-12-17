@@ -435,9 +435,9 @@ def _build_template_library() -> tuple[dict, dict[str, dict], dict[str, dict], d
                 key = f'{prefix}:{kind}:{template_id}'
                 if key in candidates:
                     raise ValueError(f'duplicate template candidate key: {key}')
-                label = template_id
+                label = 'AltaVista' if kind == 'deck' and template_id == 'altavista' else template_id
                 if template_id in collisions:
-                    label = f'{template_id} ({"built-in" if scope == "builtin" else "local"})'
+                    label = f'{label} ({"built-in" if scope == "builtin" else "local"})'
                 candidate = {
                     'key': key,
                     'source': 'library',
@@ -511,7 +511,7 @@ def _build_template_options(
 
     # The fork preset combines two complementary slots. Other pairs require a choice.
     preset = len(suggested_keys) == 2 and 'library:style:mbb-consulting' in suggested_keys and any(
-        key in ('library:deck:altavista-b10', 'library:local:deck:altavista-b10')
+        key in ('library:deck:altavista', 'library:local:deck:altavista')
         for key in suggested_keys
     )
     preselected_keys = suggested_keys if len(explicit_roots) == 1 or preset else []
