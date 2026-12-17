@@ -2871,30 +2871,25 @@ Recorded narration:
             print(f"Error: {exc}", file=sys.stderr)
             return 1
     source_themes_path = project_path / "templates" / SOURCE_THEMES_FILENAME
-    mirror_source_themes = (
-        structure_lock is not None
-        and structure_lock.mode == "structured"
-        and structure_lock.template_reuse_scope == "mirror"
-    )
-    if (
-        source_themes_path.exists()
-        and not mirror_source_themes
-        and not args.quick_generate
-    ):
-        print(
-            "Error: templates/source_themes.json is allowed only for a "
-            "structured mirror contract",
-            file=sys.stderr,
-        )
-        return 1
-    if mirror_source_themes:
-        try:
-            source_theme_xml_by_master = load_template_source_themes(
-                project_path / "templates"
+    if source_themes_path.exists() and not args.quick_generate:
+        if (
+            structure_lock is None
+            or structure_lock.mode != "structured"
+            or structure_lock.template_reuse_scope not in {"mirror", "layout"}
+        ):
+            print(
+                "Error: templates/source_themes.json requires structured mirror or layout reuse",
+                file=sys.stderr,
             )
+            return 1
+        try:
+            source_themes = load_template_source_themes(source_themes_path.parent)
         except TemplateStructureError as exc:
             print(f"Error: {exc}", file=sys.stderr)
             return 1
+        # Installation copies the source themes before planning. Layout reuse keeps the project theme.
+        if structure_lock.template_reuse_scope == "mirror":
+            source_theme_xml_by_master = source_themes
     if args.image_max_dimension < 1:
         print("Error: --image-max-dimension must be >= 1", file=sys.stderr)
         return 1

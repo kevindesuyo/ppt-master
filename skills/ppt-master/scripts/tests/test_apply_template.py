@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
@@ -97,6 +100,38 @@ class ApplyTemplateTests(unittest.TestCase):
         self.assertTrue((self.project / "templates" / "01_cover.svg").is_file())
         spec = self.project / "templates" / "design_spec.deck.中国电信.md"
         self.assertIn("(library)", spec.read_text(encoding="utf-8"))
+
+    def test_altavista_reuses_one_body_layout_with_project_theme(self) -> None:
+        deck = TEMPLATES / "decks" / "altavista"
+        self._apply(deck, TEMPLATES / "styles" / "mbb-consulting")
+        pages = self.project / "svg_output"
+        pages.mkdir()
+        body = (self.project / "templates" / "007_chapter.svg").read_text(encoding="utf-8")
+        shapes = ('<rect x="120" y="240" width="90" height="60"/>', '<circle cx="180" cy="280" r="30"/>')
+        for number, shape in enumerate(shapes, 1):
+            content = f'<g id="figure" data-pptx-bounds="100 200 200 200">{shape}</g>'
+            page = pages / f"{number:02}_body.svg"
+            page.write_text(body.replace("</svg>", content + "</svg>"), encoding="utf-8")
+        (self.project / "spec_lock.md").write_text(
+            "## canvas\n- viewBox: 0 0 1280 720\n## communication\n- primary_language: ja\n"
+            "## typography\n- font_family: Arial\n- title: 33\n- body: 21\n## colors\n- primary: #123456\n"
+            "## pptx_structure\n- mode: structured\n- template_reuse_scope: layout\n- template_adherence: strict\n"
+            "## page_layouts\n- P01: 007_chapter\n- P02: 007_chapter\n## pptx_masters\n- master_01: AltaVista\n"
+            "## pptx_layouts\n- layout_07: master_01 | 本文 1　白地と横組み ／ 標準 | P01\n"
+            "## page_pptx_layouts\n- P01: layout_07\n- P02: layout_07\n", encoding="utf-8",
+        )
+        output = self.project / "result.pptx"
+        for args in (
+            [SCRIPTS_DIR / "svg_quality_checker.py", self.project, "--canonical-authoring", "--json"],
+            [deck / "export_altavista.py", "svg_to_pptx.py", self.project, "-o", output],
+        ):
+            result = subprocess.run([sys.executable, *args], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        with ZipFile(output) as archive:
+            layouts = [n for n in archive.namelist() if n.startswith("ppt/slideLayouts/slideLayout")]
+            self.assertEqual(len(layouts), 1)
+            theme = ET.fromstring(archive.read("ppt/theme/theme1.xml"))
+            self.assertEqual(theme.find(".//{*}accent1/{*}srgbClr").get("val"), "123456")
 
     def test_duplicate_kind_is_rejected_before_writing(self) -> None:
         with self.assertRaises(ApplyTemplateError) as ctx:

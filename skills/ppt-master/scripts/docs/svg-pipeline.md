@@ -728,10 +728,11 @@ with Master + Layout + Slide context resolved. Explicit layer markers preserve
 ownership; source Master/Layout identities unused by every Slide produce no SVG.
 The v2 report lists source counts plus retained and omitted structure keys.
 For PPTX-backed mirror input, `templates/source_themes.json` stores the exact
-Theme bytes keyed by retained Master. Structured export validates that sidecar
-against the Master roster and installs one Theme per Master; it is not an SVG
-prototype or page-authoring input.
-It mechanically expands fixed Master/Layout group wrappers into direct atoms,
+Theme bytes keyed by retained Master. Mirror export installs one validated
+Theme per Master. With `template_reuse_scope: layout`, export validates the
+sidecar and uses the project's locked colors and fonts. The sidecar is tool
+metadata.
+The materializer expands fixed Master/Layout group wrappers into direct atoms,
 publishes the current compact visible authoring tree for both changed and
 unchanged refs, recovers only supported non-visible semantics such as explicit
 text hard breaks, and removes every IR-only source ref. It never replaces an

@@ -31,7 +31,12 @@ page_count: 27
 
 ## IV. Signature Design Elements
 
-表紙4種、目次、章扉、本文5種×区分4種、白紙。ファイル名の chapter や ending は機械分類で、用途は下表の日本語名に従う。本文は結論をタイトルに、主張を支える図表を本文領域に配置。ロゴ・区分・著作権表示と重ねない。区分は表示のみで閲覧権限を変更しない。
+27種のレイアウトから資料に合うものを選ぶ。ファイル名の `chapter` や `ending` は機械分類なので、用途は下表の日本語名に従う。ユーザーの指定を優先し、新規資料では次を基本とする。
+
+- **表紙と区切り**　表紙を置く場合は4種（001〜004）から1つ選び、冒頭にだけ使う。目次（005）と章扉（006）は必要に応じて使う。白紙（027）は全面図などに使え、最終ページに置く必要はない。
+- **本文の外枠**　本文5種から資料ごとに基本の1種を選び、見出し帯・ロゴ・タイトル位置を揃える。話題や図表の種類が変わるだけなら外枠は変えない。迷ったら本文1「白地と横組み」（標準は `007_chapter.svg`）。本編と付録を区別するなど、読み手に役割の違いを伝える場合は別の外枠も使える。同じ役割には同じ外枠を使う。
+- **機密区分**　各デザインに標準・関係者限り・社内限定・厳秘の4種がある。資料全体で指定の区分に揃え、指定がなければ標準を使う。区分は表示のみで閲覧権限を変更しない。
+- **本文の表現**　本文20種は図表を置く領域が共通。結論を見出しに置き、根拠に合わせて図表の種類、列数、強調の仕方、余白をページごとに決める。比較表、工程図、数値の拡大表示などを同じ外枠で自由に構成できる。ロゴ・区分・著作権表示と重ねない。
 
 ## V. Page Roster
 
@@ -109,6 +114,10 @@ Source package SHA-256: `55d984dde176ce672183b6999bd6e0a131588d32b7bcd658b81db7e
 
 ## VII. Fork preset
 
-Use AltaVista for identity, colors, typography, master and 27 layout choices. Use MBB for answer-first headlines, one claim per body page and editable evidence with units, assumptions and sources. Distinguish facts, estimates and proposals. AltaVista wins visual conflicts. Keep the source topic and choose only relevant layouts. Default offers both preselected at Stage 1 and honors changes. Quick applies both through its exact-root branch.
+When AltaVista owns structure, name the recurring body prototype and any role-specific exceptions in Template Application (Default Stage 2 or Quick). Check the page sequence against §IV before drawing. For new content, reuse the layout and compose the evidence on each slide. Keep the same PowerPoint Layout key when only the content changes. Reserve literal mirroring for exact reproductions.
+
+The page numbers on 005–026 are fixed examples. For new numbered slides, plan one adapted Layout per selected frame with a `slide-number` placeholder replacing the fixed number at its original position. Reuse that key across slides and supply the actual page number in a single run.
+
+With `mbb-consulting`, AltaVista takes precedence on visual identity and framing. Use MBB for answer-first headlines, one claim per body page and editable evidence with units, assumptions and sources. Distinguish facts, estimates and proposals. Let the evidence determine whether a page needs a side column or several exhibits.
 
 For AltaVista custom geometry failures only, retry with `python3 "${SKILL_DIR}/templates/decks/altavista/export_altavista.py" svg_to_pptx.py` followed by the original arguments (use `template_preview_pptx.py` for preview).
