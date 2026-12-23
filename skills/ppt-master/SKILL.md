@@ -9,7 +9,7 @@ description: >
   courseware — including adding narration or animation to one — requests a
   presentation-authored narrated/self-running video, or mentions ppt-master.
 metadata:
-  version: "8.0.2"
+  version: "8.1.0"
   copyright: "Copyright (c) 2025-2026 Hugo He"
   license: "MIT"
   official_repository: "https://github.com/hugohe3/ppt-master"
@@ -33,7 +33,7 @@ Each route owns its procedure.
 
 **Hard rule — selected authority only**: never load a second top-level route or both Quick Mode and Guided Mode. Image to PPTX and Beautify are mutually exclusive.
 
-**Fork default**: Ordinary new decks without design, template or conflicting canvas instructions supply both exact roots `${SKILL_DIR}/templates/decks/altavista` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument). Preselect both at Stage 1 or apply directly in Quick. When AltaVista owns structure, follow the installed Deck spec §IV to keep recurring body frames consistent while varying the composition inside them. Honor overrides.
+**Fork default** for new decks unless design, template or canvas overrides apply: preselect `${SKILL_DIR}/templates/decks/altavista` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument) at Stage 1. Apply both directly in Quick. For AltaVista structure, vary content within consistent body frames per installed Deck §IV.
 
 ## Authored Expression Range
 
