@@ -30,6 +30,7 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from native_payloads import NativePayloadError, hydrate_native_payload_refs
+from slide_roster import discover_slide_svgs
 from pptx_to_svg.preset_authoring import (
     authored_preset_encoding,
     validate_authored_preset_group,
@@ -554,8 +555,8 @@ def _portable_project_file(
     return resolved
 
 
-def template_replication_mode(template_dir: Path) -> str | None:
-    """Read the structure owner's mode, preferring installed Layout over Deck."""
+def _structure_owner_field(template_dir: Path, name: str) -> str | None:
+    """Read one frontmatter value, preferring installed Layout over Deck."""
     paths = sorted(template_dir.glob("design_spec.layout.*.md")) or sorted(
         template_dir.glob("design_spec.deck.*.md")
     )
@@ -571,13 +572,19 @@ def template_replication_mode(template_dir: Path) -> str | None:
         if stripped == "---":
             return None
         match = re.fullmatch(
-            r"replication_mode\s*:\s*[\"']?(standard|fidelity|mirror)[\"']?",
+            rf"{re.escape(name)}\s*:\s*[\"']?([A-Za-z]+)[\"']?",
             stripped,
             flags=re.IGNORECASE,
         )
         if match:
             return match.group(1).lower()
     return None
+
+
+def template_replication_mode(template_dir: Path) -> str | None:
+    """Read the structure owner's replication mode."""
+    mode = _structure_owner_field(template_dir, "replication_mode")
+    return mode if mode in {"standard", "fidelity", "mirror"} else None
 
 
 def load_template_source_themes(
@@ -2133,6 +2140,36 @@ def parse_preserve_slides(svg_files: list[Path]) -> list[TemplateSlideSpec]:
     return specs
 
 
+def retained_layout_files(
+    specs: list[TemplateSlideSpec],
+    template_dir: Path,
+    registered_layout_keys: set[str] | None = None,
+) -> list[Path]:
+    """Return installed prototypes whose Layouts the deck keeps without using.
+
+    Opt-in through ``retain_unused_layouts: true`` in the structure owner's
+    frontmatter, so PowerPoint's new-slide picker offers the whole template.
+    """
+    if _structure_owner_field(template_dir, "retain_unused_layouts") != "true":
+        return []
+    seen = {spec.layout_key for spec in specs} | (registered_layout_keys or set())
+    retained: list[TemplateSlideSpec] = []
+    for svg_path in discover_slide_svgs(template_dir):
+        spec = parse_template_slide(svg_path, len(specs) + len(retained) + 1)
+        if spec.layout_key not in seen:
+            seen.add(spec.layout_key)
+            retained.append(spec)
+    try:
+        _validate_template_slide_contracts([*specs, *retained])
+    except TemplateStructureError as exc:
+        raise TemplateStructureError(
+            f"{exc}. Unused template Layouts share the deck's Master: restore its "
+            "template atoms, or remove retain_unused_layouts from the installed "
+            "design_spec to export only the used Layouts"
+        ) from exc
+    return [spec.svg_path for spec in retained]
+
+
 def structured_layout_definition_files(
     specs: list[TemplateSlideSpec],
     structure_lock: PptxStructureLock,
@@ -2143,8 +2180,8 @@ def structured_layout_definition_files(
     with no generated page must point at one installed template SVG; the builder
     converts that SVG on an internal trailing slide and removes the carrier slide
     after registering the reusable Layout.
-    Installed prototypes absent from ``pptx_layouts`` are never compiled.
-    Quick Mode compiles only the Layouts used by published pages.
+    Installed prototypes absent from ``pptx_layouts`` are compiled only through
+    :func:`retained_layout_files`, which also serves Quick Mode.
     """
     if structure_lock.mode != "structured":
         return []

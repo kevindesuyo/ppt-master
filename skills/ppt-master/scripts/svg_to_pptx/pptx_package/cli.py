@@ -149,6 +149,7 @@ from .template_structure import (
     load_template_source_themes,
     parse_optional_layout_slides,
     parse_template_slides,
+    retained_layout_files,
     structured_layout_definition_files,
     template_lock_errors,
     template_prototype_errors,
@@ -3269,6 +3270,17 @@ Recorded narration:
             )
             for message in prototype_errors:
                 print(f"  {message}", file=sys.stderr)
+            return 1
+    if pptx_structure == 'structured':
+        try:
+            layout_definition_files += retained_layout_files(
+                template_specs,
+                template_dir,
+                {item.layout_key for item in structure_lock.layout_definitions}
+                if structure_lock is not None else None,
+            )
+        except TemplateStructureError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
             return 1
 
     use_native_objects, release_blocked = _native_marker_status(

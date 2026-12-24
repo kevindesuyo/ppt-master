@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -123,15 +124,43 @@ class ApplyTemplateTests(unittest.TestCase):
         output = self.project / "result.pptx"
         for args in (
             [SCRIPTS_DIR / "svg_quality_checker.py", self.project, "--canonical-authoring", "--json"],
-            [deck / "export_altavista.py", "svg_to_pptx.py", self.project, "-o", output],
+            [SCRIPTS_DIR / "svg_to_pptx.py", self.project, "-o", output],
         ):
             result = subprocess.run([sys.executable, *args], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         with ZipFile(output) as archive:
             layouts = [n for n in archive.namelist() if n.startswith("ppt/slideLayouts/slideLayout")]
-            self.assertEqual(len(layouts), 1)
+            self.assertEqual(len(layouts), 27)
+            self.assertEqual(
+                len([n for n in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]), 2,
+            )
             theme = ET.fromstring(archive.read("ppt/theme/theme1.xml"))
             self.assertEqual(theme.find(".//{*}accent1/{*}srgbClr").get("val"), "123456")
+
+    def test_altavista_quick_export_offers_every_layout(self) -> None:
+        self._apply(TEMPLATES / "decks" / "altavista")
+        pages = self.project / "svg_output"
+        pages.mkdir()
+        for number, name in enumerate(("001_cover", "007_chapter"), 1):
+            svg = (self.project / "templates" / f"{name}.svg").read_text(encoding="utf-8")
+            page = pages / f"{number:02}_{name[4:]}.svg"
+            page.write_text(svg.replace("<svg ", '<svg lang="ja" ', 1), encoding="utf-8")
+        output = self.project / "result.pptx"
+        for args in (
+            ["svg_quality_checker.py", self.project, "--quick-generate", "--canonical-authoring", "--receipt", "json"],
+            ["svg_to_pptx.py", self.project, "--quick-generate", "-o", output],
+        ):
+            result = subprocess.run(
+                [sys.executable, SCRIPTS_DIR / args[0], *args[1:]], capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        with ZipFile(output) as archive:
+            names = archive.namelist()
+            layouts = [ET.fromstring(archive.read(n)) for n in names if n.startswith("ppt/slideLayouts/slideLayout")]
+        self.assertEqual(len([n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]), 2)
+        self.assertEqual(len(layouts), 27)
+        numbered = [root for root in layouts if root.find(".//{*}fld[@type='slidenum']") is not None]
+        self.assertEqual(len(numbered), 22)
 
     def test_duplicate_kind_is_rejected_before_writing(self) -> None:
         with self.assertRaises(ApplyTemplateError) as ctx:

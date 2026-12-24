@@ -33,7 +33,7 @@ Each route owns its procedure.
 
 **Hard rule — selected authority only**: never load a second top-level route or both Quick Mode and Guided Mode. Image to PPTX and Beautify are mutually exclusive.
 
-**Fork default** for new decks unless design, template or canvas overrides apply: preselect `${SKILL_DIR}/templates/decks/altavista` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument) at Stage 1. Apply both directly in Quick. For AltaVista structure, vary content within consistent body frames per installed Deck §IV.
+**Fork default** for new decks unless design, template or canvas overrides apply: preselect `${SKILL_DIR}/templates/decks/altavista` (visuals) and `${SKILL_DIR}/templates/styles/mbb-consulting` (argument) at Stage 1. Apply both directly in Quick. For AltaVista structure, draw the cover at random and vary content within consistent body frames per installed Deck §IV.
 
 ## Authored Expression Range
 
