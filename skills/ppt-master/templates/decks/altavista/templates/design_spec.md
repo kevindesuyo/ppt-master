@@ -84,35 +84,7 @@ Slots `none` means the source package declared no PowerPoint placeholder; editab
 
 Source package SHA-256: `55d984dde176ce672183b6999bd6e0a131588d32b7bcd658b81db7e5c9248bac`
 
-| Source slide | Template | Master | Layout |
-| --- | --- | --- | --- |
-| 1 | `001_cover.svg` | master_01 | layout_01 |
-| 2 | `002_chapter.svg` | master_01 | layout_02 |
-| 3 | `003_chapter.svg` | master_01 | layout_03 |
-| 4 | `004_chapter.svg` | master_01 | layout_04 |
-| 5 | `005_chapter.svg` | master_01 | layout_05 |
-| 6 | `006_chapter.svg` | master_01 | layout_06 |
-| 7 | `007_chapter.svg` | master_01 | layout_07 |
-| 8 | `008_chapter.svg` | master_01 | layout_08 |
-| 9 | `009_chapter.svg` | master_01 | layout_09 |
-| 10 | `010_chapter.svg` | master_01 | layout_10 |
-| 11 | `011_chapter.svg` | master_01 | layout_11 |
-| 12 | `012_chapter.svg` | master_01 | layout_12 |
-| 13 | `013_chapter.svg` | master_01 | layout_13 |
-| 14 | `014_chapter.svg` | master_01 | layout_14 |
-| 15 | `015_chapter.svg` | master_01 | layout_15 |
-| 16 | `016_chapter.svg` | master_01 | layout_16 |
-| 17 | `017_chapter.svg` | master_01 | layout_17 |
-| 18 | `018_chapter.svg` | master_01 | layout_18 |
-| 19 | `019_chapter.svg` | master_01 | layout_19 |
-| 20 | `020_chapter.svg` | master_01 | layout_20 |
-| 21 | `021_chapter.svg` | master_01 | layout_21 |
-| 22 | `022_chapter.svg` | master_01 | layout_22 |
-| 23 | `023_chapter.svg` | master_01 | layout_23 |
-| 24 | `024_chapter.svg` | master_01 | layout_24 |
-| 25 | `025_chapter.svg` | master_01 | layout_25 |
-| 26 | `026_chapter.svg` | master_01 | layout_26 |
-| 27 | `027_ending.svg` | master_01 | layout_27 |
+原本のスライド番号（1〜27）は上表のファイル名先頭の3桁と一致。各行の Master と Layout key が原本との対応を示す。
 
 全27ページから参照するマスター1件、レイアウト27件を保持。除外なし。
 
