@@ -34,7 +34,7 @@ page_count: 27
 
 ## III. Typography
 
-日本語は Meiryo UI、欧文は Arial。原本の文字枠・サイズを保ち、結論が収まらない場合は文章を短くする。
+日本語は Meiryo UI、欧文は Arial。原本の文字枠・サイズを保ち、収まらない場合は文言を短くする。
 
 ## IV. Signature Design Elements
 
@@ -44,7 +44,8 @@ page_count: 27
 - **区切り**　目次（005）・章扉（006）は任意。白紙（027）は全面図などに使い、位置は自由。
 - **本文の外枠**　5種から原則1種を選び、見出し帯・ロゴ・タイトル位置を統一。迷ったら本文1「白地と横組み」（標準は `007_chapter.svg`）。本編と付録など役割が異なる場合のみ別枠を使う。話題や図表だけでは変えない。
 - **機密区分**　全編で標準（既定）・関係者限り・社内限定・厳秘の指定区分に統一。表示のみで閲覧権限は変わらない。
-- **本文の表現**　本文20種の図表領域は共通。結論を見出しに置き、根拠に応じて表・工程図・数値強調、列数、余白を各ページで調整。ロゴ・区分・著作権表示を避ける。
+- **タイトルとリード文（007〜026）**　タイトルは主題を示す短い名詞句で1行に収め、小見出しも体言止めにする。結論はタイトル直下の最初の `body` 枠に、具体的なリード文として1文で示す。タイトルの言い換えは避ける。
+- **本文の表現**　リード文を裏付ける根拠を下の図表領域に置く。表・工程図・数値強調、列数、余白は根拠に応じて調整。ロゴ・区分・著作権表示を避ける。
 
 ## V. Page Roster
 
@@ -100,4 +101,4 @@ In Template Application (Guided Stage 2 or Quick), name the recurring body frame
 
 Export adds every Layout the deck does not use to PowerPoint’s new-slide picker (`retain_unused_layouts`). Never list them in the lock or add pages for them.
 
-AltaVista owns visuals and framing. With `mbb-consulting`, lead with the answer. Support one claim per body slide with editable evidence, units, assumptions and sources. Separate facts, estimates and proposals. Let evidence dictate side columns and exhibit count.
+AltaVista owns visuals and framing. With `mbb-consulting`, the lead sentence below the topic title carries the assertion. Read the leads in sequence to check the argument. Support one claim per body slide with editable evidence, units, assumptions and sources. Separate facts, estimates and proposals. Let evidence dictate side columns and exhibit count.
