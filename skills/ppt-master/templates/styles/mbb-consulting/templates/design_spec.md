@@ -106,6 +106,6 @@ keywords: [consulting, strategy-document, MBB-style, document-density, exhibits]
 - Visible evidence supports the message and is spatially connected to it.
 - Facts, assumptions, implications, and recommendations remain distinguishable and semantically consistent.
 - Direct labels, sources, hierarchy, and annotations remain legible at the rendered slide size.
-- Each exhibit adds distinct evidence. Visible values, units, scales or thresholds, and sources let readers verify the headline. The implication panel connects the conclusion to that evidence.
+- Each exhibit adds distinct evidence. Visible values, units, scales or thresholds where needed, and sources let readers verify the headline. The implication panel connects the conclusion to that evidence.
 - Dense pages retain one clear scan path and do not hide overflow or structural ambiguity.
 - No unsupported claim is presented as established evidence; unresolved gaps remain visible.
