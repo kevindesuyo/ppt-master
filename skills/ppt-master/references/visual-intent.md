@@ -2,31 +2,37 @@
 
 ## 1. Infer the brief
 
-Apply user constraints first. For open choices infer from the request, then the source genre and material (cultural, heritage, art or brand sources take an expressive register over a corporate summary). Identify the audience; keep guesses revisable — never promote them to facts, permissions, confirmed fields or extra coverage. Preserve fixed wording, order, identity and image restrictions.
+Honor user constraints, including fixed wording, order, identity and image restrictions. Infer open choices from the request, then the source. Favor expressive treatment for culture, heritage, art and brands. Identify the audience. Keep guesses tentative, never facts, permissions, confirmed fields or added scope.
 
-Decide what viewers must remember, feel, decide or do, and what convinces them; let occasion and later use decide what must stand alone. Apply production directions silently unless asked; move presenter cues to notes. On weak signals, back the strongest supported point without inventing stakeholders or decisions.
+Define what viewers should remember, feel, decide or do and why. Consider what must stand alone later. Apply production directions silently unless asked. Put presenter cues in notes. When uncertain, favor supported points without inventing stakeholders or decisions.
 
 ## 2. Design the moments
 
-Even from text alone, picture the opening, key visual and resolution for the target surface. Compare answers to one question side by side or across pages. Keep reference decks navigable and verifiable without narration.
+Even from text, picture the opening, key visual and resolution on the target surface. Compare answers side by side or across pages. Keep reference decks navigable and verifiable without narration.
 
-**Choose by use.** Decide what a cut, overlap or reorder would hide (a single sweep for an anniversary vs intact edges and adjacent labels for a sign inspection).
+**Choose by use.** Test cuts, overlaps and order against purpose: anniversary panorama vs intact signs with adjacent labels for inspection.
 
-**Composition recall** — Before finalizing §IX compositions or sourcing covers, TOCs, dividers, pauses, endings or open spreads, run `python3 "${SKILL_DIR}/scripts/composition_recall.py"` with `--role cover|toc|section|content|ending --tone restrained|expressive --sample [--images N]` or `--job JOB --items N --tone ... [--sample]`. Skip ordinary data/whiteboard slides.
+**Composition recall** — Before §IX or sourcing, run `python3 "${SKILL_DIR}/scripts/composition_recall.py" --role ROLE --sample` with a fresh `--preview recall_ROLE.png` per need. Call separately for `cover`, `toc`, `section` (reuse across chapters/pauses) and `ending` (or echo the cover). For key photographic `content` spreads add `--job JOB --items N --images M`. Skip ordinary data/whiteboard slides.
 
 **Continuity** — For rotating collections or shifting focus, check required views with `--motion carousel|focus-swap|orbit` before sourcing.
 
-| What has to become visible? | Jobs |
+| Visual goal | Jobs |
 |---|---|
 | Subject, detail or uses | `overview`, `inspect`, `features`, `product`, `device` |
 | Peers, grouped evidence or lead | `collection`, `channels`, `compare`, `team`, `lead`, `partners`, `proof` |
 | Progression, place or decision | `sequence`, `timeline`, `process`, `schedule`, `geography`, `metrics`, `review` |
 
-**Composition studies** — On vision hosts inspect each `--preview <new.png>` before choosing or rejecting. Otherwise read `contour`, `tone`, `roles`, `framing`, `cue`. Check `photo_inputs`, `flexible`, `asset_needs`, `caution`. Test fit via `--aspects`, `--reserve` or `--page HANDLE --frame`. If nothing fits, retry once with `--exclude` or adjusted filters. Repeat after style or layout changes.
-Match **register × role**: for **formal/executive** topics (finance, policy, medical, engineering, legal, academic), use `--tone restrained` and favor full-bleed photos, whitespace or restrained contours; for **cultural/brand/creative** topics, use `--tone expressive` and treat fitting sculpted silhouettes as the benchmark on `cover|section|ending` — reject only when a bespoke layout genuinely beats them on focus, reading order or identity, never because a plain rectangle feels faster or safer than `svg_slide.py`. Use index contours for `toc`; on `content`, keep standalone buildings, products, tools or portraits unclipped while allowing framed, soft-edged or responsive contours on cultural/aesthetic spreads.
-Align horizons, scale/light and contrast; reuse for continuity or vary via `--exclude`. On `flexible` (`1..W`) studies, use `panorama=True/False`, `slot_groups`, varied crops or `study.clip()`, never identical repeats. Adapt per [`image-layout-patterns.md`](./image-layout-patterns.md) §7.1; pick `picture_treatments`.
+**Composition studies** — Inspect each preview immediately. Without vision read `contour`, `tone`, `roles`, `framing`, `cue`. Check `photo_inputs`, `flexible`, `asset_needs`, `caution`. Test fit via `--aspects`, `--reserve` or `--page HANDLE --frame`. If none fit, retry once with `--exclude` or adjusted `--tone`/`--role`. Attach adopted handles to §IX `Composition` entries or reject on concrete content/fidelity grounds. Repeat after style/layout changes.
 
-**Visual hierarchy** — Check fixation and reading order with `design_test`. Use alignment, proximity, rules or placement on the subject instead of boxes. Give peers equal weight. For live talks, let visuals carry the claim and move spoken context/caveats to notes. Recompute rates from source counts.
+**Register × role** — Omit `--tone` on the first draw across all subjects. Filter only on retries. Compare sculpted silhouettes with open compositions on `cover|section|ending` for focus, reading order and identity. Choose by visual fit, never implementation ease. Consider index contours for `toc`. On `content` keep standalone buildings, products, tools or portraits unclipped. Cultural photography allows responsive contours.
+
+**Fidelity** — Keep technical blueprints, schematics, maps, charts and screenshots intact, free of decorative cropping or masks. Preserve standalone relics, scrolls, calligraphy, seals and complete masterpieces in intact rectangular, scroll or loupe frames. Fragmentary murals or heritage textures may use studio openings on cover/section slides without cutting key figures.
+
+**Image continuity** — Favor flowing contours that strengthen the focal subject. Never fragment a continuous photograph or illustration into narrow strips or repeated capsules. Such rhythms remain available for abstract vector compositions.
+
+Align horizons, scale/light and contrast. Reuse for continuity or vary via `--exclude`. For adopted `flexible` (`1..W`) studies use `panorama=True/False`, `slot_groups`, varied crops or `study.clip()`, never identical repeats. Adapt per [`image-layout-patterns.md`](./image-layout-patterns.md) §7.1 and pick `picture_treatments`.
+
+**Visual hierarchy** — Check fixation and reading order with `design_test`. Give peers equal weight. For live talks, let visuals carry the claim and move spoken context/caveats to notes. Recompute rates from source counts.
 
 Keep effects that clarify at target viewing size and check fades against lettering/subjects. Studies are references only — never activate templates, read private decks or reuse source content.
 
